@@ -23,6 +23,7 @@
             .top {
                 display: flex; align-items: center; gap: 8px;
                 padding: 4px 0; flex-shrink: 0;
+                flex-wrap: wrap;
             }
             .top h1 { font-size: 16px; font-weight: 600; color: #222; }
             .top .sep { width: 1px; height: 24px; background: #ddd; margin: 0 4px; }
@@ -54,6 +55,7 @@
             .bom-toolbar {
                 display: flex; align-items: center; gap: 8px;
                 padding: 8px 16px; border-bottom: 1px solid #eee; flex-shrink: 0;
+                flex-wrap: wrap;
             }
             .bom-toolbar span { font-size: 13px; color: #666; }
             .bom-toolbar button {
@@ -87,6 +89,14 @@
                 flex: 1; color: #999; font-size: 14px;
             }
             .bom-error { color: #ff4d4f; }
+            @media (max-width: 640px) {
+                .page { padding: 8px; gap: 8px; }
+                .top { gap: 6px; }
+                .top h1 { font-size: 14px; }
+                .top button { padding: 6px 10px; font-size: 12px; }
+                .bom-toolbar { padding: 6px 10px; gap: 6px; }
+                .bom-toolbar button { padding: 6px 10px; font-size: 11px; }
+            }
         </style>
     </head>
     <body>

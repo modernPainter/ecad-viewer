@@ -82,7 +82,7 @@ function renderCards(items: BomItem[]): string {
         <div class="bom-card">
             <div class="bom-card-hd">
                 <span class="bom-card-ref">${esc(item.Reference)}</span>
-                <span class="bom-card-val">${esc(item.Name || "—")}</span>
+                <span class="bom-card-val" title="${esc(item.Name || "")}">${esc(item.Name || "—")}</span>
                 <span class="bom-card-qty">x${item.Qty}</span>
             </div>
             <div class="bom-card-bd">
@@ -195,9 +195,12 @@ function injectStyles(): void {
         .bom-card-ref {
             font-size: 15px; font-weight: 700; color: #1677ff;
             min-width: 0; overflow: hidden; text-overflow: ellipsis;
+            white-space: nowrap; flex-shrink: 0;
         }
         .bom-card-val {
             font-size: 14px; color: #333;
+            flex: 1; min-width: 0; overflow: hidden;
+            text-overflow: ellipsis; white-space: nowrap;
         }
         .bom-card-qty {
             margin-left: auto; font-size: 13px; font-weight: 600;
